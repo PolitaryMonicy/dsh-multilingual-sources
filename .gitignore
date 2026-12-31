@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Runtime caches and downloaded sitemaps
+data/*
+!data/iranica_slugs.txt
+
+# Fetched examples and ad-hoc outputs
+examples/
+out/
+out_*/
+*.out
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local environment files
+.env
+.env.*
