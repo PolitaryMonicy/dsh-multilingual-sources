@@ -6,7 +6,7 @@
 
 > **关于"多语种"的范围**：目前的多语种能力主要来自 Wikipedia 的不同语言版本（内置 `en`、`de`、`fr`、`ja`、`ko`、`ru`、`fa`、`ar`、`zh` 等 30 个常用语言代码，也可传入其他语言代码）、Wikidata 的多语言标签、俄语 Руниверс、伊朗学 Iranica、藏传 TOL/BDRC、南亚 Sahapedia，以及印度和东南亚的档案来源。
 >
-> 本项目**没有**专门接入日本的 Kotobank、韩国的 EncyKorea、法国的 Encyclopædia Universalis 等本土百科。需要日、韩、法资料时，可以用对应语言的 Wikipedia（`--lang ja/ko/fr`）和 Wikipedia 所引用的来源；不要把本工具说成能直接访问这些本土百科。
+> 本项目**没有**专门接入日本的 Kotobank、韩国的 EncyKorea、法国的 Encyclopædia Universalis 等本土百科。需要日、韩、法资料时，可以用对应语言的 Wikipedia（`--lang ja/ko/fr`）和 Wikipedia 所引用的来源。
 
 ## 它不是什么
 
@@ -129,6 +129,7 @@ Copy-Item .\SKILL.md (Join-Path $target 'SKILL.md') -Force
 ```
 
 如果你的 DSH profile 使用不同的 skills 目录，请按实际位置放置。之后让 agent 阅读该 skill；`SKILL.md` 中的 `$root` 会优先读取 `DSH_MULTILINGUAL_SOURCES_ROOT`，没有设置时使用当前目录。脚本本身只用相对自身的路径定位缓存，不依赖任何用户名或固定盘符。
+会话开始时，它的 SKILL 会被注入 agent 的上下文，消耗一定的 tokens。故建议在不需要该工具时，将 `SKILL.md` 的文件名改掉（如改成  `SKILL.md.disabled` ）。也可以通过 `@linxin666/dsh-client-ui-skill-explorer`、`dsh-skill-mcp-panel` 等插件开关此类 SKILL。
 
 ## 缓存与可移植性
 
